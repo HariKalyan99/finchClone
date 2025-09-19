@@ -1,7 +1,7 @@
 import React from 'react'
 import { ExternalLink, Calendar, Tag } from 'lucide-react'
 import { HoverScale } from './AnimatedReveal'
-import { CaseStudy } from '../data/content'
+import type { CaseStudy } from '../data/content'
 
 interface CaseCardProps {
   caseStudy: CaseStudy
@@ -11,7 +11,6 @@ interface CaseCardProps {
 
 export const CaseCard: React.FC<CaseCardProps> = ({
   caseStudy,
-  index = 0,
   className = ''
 }) => {
   return (

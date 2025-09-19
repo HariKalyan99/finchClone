@@ -11,7 +11,8 @@ interface ScrollLinkProps {
   duration?: number
   offset?: number
   smooth?: boolean
-  as?: keyof JSX.IntrinsicElements
+  as?: React.ElementType
+  onClick?: () => void
 }
 
 export const ScrollLink: React.FC<ScrollLinkProps> = ({
@@ -21,10 +22,15 @@ export const ScrollLink: React.FC<ScrollLinkProps> = ({
   duration = 1,
   offset = 0,
   smooth = true,
-  as: Component = 'a'
+  as: Component = 'a',
+  onClick
 }) => {
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault()
+    
+    if (onClick) {
+      onClick()
+    }
     
     const target = document.querySelector(to)
     if (!target) return
@@ -59,15 +65,11 @@ export const ScrollLink: React.FC<ScrollLinkProps> = ({
 interface SmoothScrollProps {
   children: React.ReactNode
   className?: string
-  duration?: number
-  offset?: number
 }
 
 export const SmoothScroll: React.FC<SmoothScrollProps> = ({
   children,
-  className = '',
-  duration = 1,
-  offset = 0
+  className = ''
 }) => {
   const handleWheel = (e: WheelEvent) => {
     e.preventDefault()

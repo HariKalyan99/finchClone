@@ -111,7 +111,7 @@ export const createTextReveal = (text: string, config: AnimationConfig = {}) => 
   } = config
 
   const words = text.split(' ')
-  const wordElements = words.map((word, index) => {
+  const wordElements = words.map((word) => {
     const span = document.createElement('span')
     span.textContent = word + ' '
     span.style.display = 'inline-block'
@@ -143,23 +143,23 @@ export const createTextReveal = (text: string, config: AnimationConfig = {}) => 
 
 export const createMaskReveal = (element: string | Element, direction: 'left' | 'right' | 'up' | 'down' = 'left') => {
   const directions = {
-    left: { x: '-100%', x2: '0%' },
-    right: { x: '100%', x2: '0%' },
-    up: { y: '-100%', y2: '0%' },
-    down: { y: '100%', y2: '0%' }
+    left: { x: '-100%', x2: '0%', y: '0%', y2: '0%' },
+    right: { x: '100%', x2: '0%', y: '0%', y2: '0%' },
+    up: { x: '0%', x2: '0%', y: '-100%', y2: '0%' },
+    down: { x: '0%', x2: '0%', y: '100%', y2: '0%' }
   }
 
-  const { x, y, x2, y2 } = directions[direction]
+  const directionConfig = directions[direction]
 
   return gsap.fromTo(element, {
-    x: x || 0,
-    y: y || 0,
+    x: directionConfig.x,
+    y: directionConfig.y,
     clipPath: direction === 'left' || direction === 'right' 
       ? 'inset(0 100% 0 0)' 
       : 'inset(100% 0 0 0)'
   }, {
-    x: x2 || 0,
-    y: y2 || 0,
+    x: directionConfig.x2,
+    y: directionConfig.y2,
     clipPath: 'inset(0 0 0 0)',
     duration: 1.2,
     ease: 'power3.out'
@@ -201,7 +201,7 @@ export const setupReducedMotion = () => {
   
   if (prefersReducedMotion.matches) {
     gsap.globalTimeline.timeScale(0.01)
-    ScrollTrigger.globalRefresh()
+    ScrollTrigger.refresh()
   }
   
   prefersReducedMotion.addEventListener('change', (e) => {
@@ -210,7 +210,7 @@ export const setupReducedMotion = () => {
     } else {
       gsap.globalTimeline.timeScale(1)
     }
-    ScrollTrigger.globalRefresh()
+    ScrollTrigger.refresh()
   })
 }
 
@@ -225,7 +225,7 @@ export const enableScrollTriggerMarkers = () => {
   })
 }
 
-export const createMasterTimeScale = (element: string | Element) => {
+export const createMasterTimeScale = () => {
   const control = document.createElement('div')
   control.style.cssText = `
     position: fixed;

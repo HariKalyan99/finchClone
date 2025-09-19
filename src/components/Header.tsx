@@ -43,13 +43,13 @@ export const Header: React.FC = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-8">
-            {navigationItems.map((item, index) => (
+            {navigationItems.map((item, _index) => (
               <AnimatedReveal
                 key={item.label}
                 animation={{
                   from: { y: -20, opacity: 0 },
                   to: { y: 0, opacity: 1 },
-                  delay: index * 0.1
+                  delay: _index * 0.1
                 }}
               >
                 <ScrollLink
@@ -94,7 +94,7 @@ export const Header: React.FC = () => {
           } overflow-hidden`}
         >
           <nav className="py-4 space-y-2">
-            {navigationItems.map((item, index) => (
+            {navigationItems.map((item, _index) => (
               <ScrollLink
                 key={item.label}
                 to={item.href}

@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, ReactNode } from 'react'
+import React, { useEffect, useRef, type ReactNode } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { AnimationConfig } from '../utils/animation'
+import type { AnimationConfig } from '../utils/animation'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -9,7 +9,7 @@ interface AnimatedRevealProps {
   children: ReactNode
   className?: string
   animation?: AnimationConfig
-  as?: keyof JSX.IntrinsicElements
+  as?: React.ElementType
   delay?: number
   stagger?: number
   once?: boolean
@@ -87,7 +87,7 @@ interface StaggerRevealProps {
   stagger?: number
   delay?: number
   animation?: AnimationConfig
-  as?: keyof JSX.IntrinsicElements
+  as?: React.ElementType
 }
 
 export const StaggerReveal: React.FC<StaggerRevealProps> = ({
@@ -152,7 +152,7 @@ interface ParallaxProps {
   children: ReactNode
   speed?: number
   className?: string
-  as?: keyof JSX.IntrinsicElements
+  as?: React.ElementType
 }
 
 export const Parallax: React.FC<ParallaxProps> = ({
@@ -199,7 +199,7 @@ interface HoverScaleProps {
   children: ReactNode
   scale?: number
   className?: string
-  as?: keyof JSX.IntrinsicElements
+  as?: React.ElementType
 }
 
 export const HoverScale: React.FC<HoverScaleProps> = ({

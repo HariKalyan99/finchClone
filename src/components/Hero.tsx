@@ -15,7 +15,7 @@ export const Hero: React.FC = () => {
     // Create text reveal animation for the main title
     const titleElement = heroRef.current.querySelector('.hero-title')
     if (titleElement) {
-      const { elements, timeline } = createTextReveal(heroContent.title, {
+      const { elements } = createTextReveal(heroContent.title, {
         duration: 0.8,
         stagger: 0.05
       })

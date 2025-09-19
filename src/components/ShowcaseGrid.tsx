@@ -1,7 +1,6 @@
 import React from 'react'
-import { StaggerReveal } from './AnimatedReveal'
-import { CaseCard, CaseCardFeatured, CaseCardGrid } from './CaseCard'
-import { CaseStudy } from '../data/content'
+import { CaseCardFeatured, CaseCardGrid } from './CaseCard'
+import type { CaseStudy } from '../data/content'
 
 interface ShowcaseGridProps {
   caseStudies: CaseStudy[]
@@ -18,20 +17,14 @@ export const ShowcaseGrid: React.FC<ShowcaseGridProps> = ({
   return (
     <div className={`space-y-16 ${className}`}>
       {/* Featured Case Study */}
-      <StaggerReveal
-        stagger={0.2}
-        className="w-full"
-      >
+      <div className="w-full">
         <CaseCardFeatured caseStudy={featuredCase} />
-      </StaggerReveal>
+      </div>
 
       {/* Regular Case Studies Grid */}
-      <StaggerReveal
-        stagger={0.15}
-        className="w-full"
-      >
+      <div className="w-full">
         <CaseCardGrid caseStudies={regularCases} />
-      </StaggerReveal>
+      </div>
     </div>
   )
 }

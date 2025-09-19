@@ -114,8 +114,8 @@ export const SectionTitleWithLine: React.FC<SectionTitleWithLineProps> = ({
       {showLine && (
         <AnimatedReveal
           animation={{
-            from: { scaleX: 0, opacity: 0 },
-            to: { scaleX: 1, opacity: 1 },
+            from: { scale: 0, opacity: 0 },
+            to: { scale: 1, opacity: 1 },
             delay: 0.4
           }}
           className={`mt-8 ${

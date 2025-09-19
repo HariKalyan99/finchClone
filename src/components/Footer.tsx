@@ -1,7 +1,6 @@
 import React from 'react'
 import { Twitter, Linkedin, Dribbble, Instagram, Mail, Phone, MapPin } from 'lucide-react'
 import { AnimatedReveal } from './AnimatedReveal'
-import { ScrollLink } from './ScrollLink'
 import { footerContent } from '../data/content'
 
 export const Footer: React.FC = () => {
