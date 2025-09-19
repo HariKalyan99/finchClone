@@ -1,25 +1,33 @@
 import React, { useEffect } from 'react'
-import { Header } from '../components/Header'
-import { Hero } from '../components/Hero'
-import { ShowcaseSection } from '../components/ShowcaseGrid'
+import { AdvancedHeader } from '../components/AdvancedHeader'
+import { AdvancedHero } from '../components/AdvancedHero'
+import { AdvancedShowcaseSection } from '../components/AdvancedShowcaseGrid'
 import { SectionTitle } from '../components/SectionTitle'
 import { Footer } from '../components/Footer'
 import { caseStudies } from '../data/content'
-import { setupReducedMotion } from '../utils/animation'
+import { setupReducedMotion, createLoadingAnimation, createPageTransition } from '../utils/advancedAnimations'
 
 export const Home: React.FC = () => {
   useEffect(() => {
     // Setup reduced motion preferences
     setupReducedMotion()
+    
+    // Create loading animation
+    createLoadingAnimation(document.body)
+    
+    // Create page transition
+    createPageTransition(() => {
+      console.log('Page loaded with advanced animations!')
+    })
   }, [])
 
   return (
     <div className="min-h-screen">
-      <Header />
-      <Hero />
+      <AdvancedHeader />
+      <AdvancedHero />
       
       {/* Work Section */}
-      <ShowcaseSection
+      <AdvancedShowcaseSection
         caseStudies={caseStudies}
         title="Our Work"
         subtitle="Explore our portfolio of successful projects and case studies"

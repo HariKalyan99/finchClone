@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react'
 import { ArrowRight, Play } from 'lucide-react'
 import { AnimatedReveal, Parallax } from './AnimatedReveal'
 import { ScrollLink } from './ScrollLink'
+import { ErrorBoundary } from './ErrorBoundary'
 import { heroContent } from '../data/content'
 import { createTextReveal, createMaskReveal } from '../utils/animation'
 
@@ -113,28 +114,30 @@ export const Hero: React.FC = () => {
 
           {/* Right Visual */}
           <div className="relative">
-            <Parallax speed={0.3} className="relative">
-              <div
-                ref={visualRef}
-                className="relative w-full h-96 lg:h-[500px] rounded-2xl overflow-hidden bg-gradient-to-br from-primary-500 to-purple-600 shadow-2xl"
-              >
-                {/* Placeholder visual content */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-white text-center">
-                    <div className="w-32 h-32 mx-auto mb-4 bg-white/20 rounded-full flex items-center justify-center">
-                      <Play className="w-16 h-16" />
+            <ErrorBoundary>
+              <Parallax speed={0.3} className="relative">
+                <div
+                  ref={visualRef}
+                  className="relative w-full h-96 lg:h-[500px] rounded-2xl overflow-hidden bg-gradient-to-br from-primary-500 to-purple-600 shadow-2xl"
+                >
+                  {/* Placeholder visual content */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="text-white text-center">
+                      <div className="w-32 h-32 mx-auto mb-4 bg-white/20 rounded-full flex items-center justify-center">
+                        <Play className="w-16 h-16" />
+                      </div>
+                      <h3 className="text-2xl font-bold mb-2">Watch Our Work</h3>
+                      <p className="text-white/80">See how we bring ideas to life</p>
                     </div>
-                    <h3 className="text-2xl font-bold mb-2">Watch Our Work</h3>
-                    <p className="text-white/80">See how we bring ideas to life</p>
                   </div>
-                </div>
 
-                {/* Decorative elements */}
-                <div className="absolute top-4 right-4 w-20 h-20 bg-white/10 rounded-full"></div>
-                <div className="absolute bottom-4 left-4 w-16 h-16 bg-white/10 rounded-full"></div>
-                <div className="absolute top-1/2 left-4 w-12 h-12 bg-white/10 rounded-full"></div>
-              </div>
-            </Parallax>
+                  {/* Decorative elements */}
+                  <div className="absolute top-4 right-4 w-20 h-20 bg-white/10 rounded-full"></div>
+                  <div className="absolute bottom-4 left-4 w-16 h-16 bg-white/10 rounded-full"></div>
+                  <div className="absolute top-1/2 left-4 w-12 h-12 bg-white/10 rounded-full"></div>
+                </div>
+              </Parallax>
+            </ErrorBoundary>
 
             {/* Floating elements */}
             <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary-100 rounded-full opacity-60 animate-pulse"></div>

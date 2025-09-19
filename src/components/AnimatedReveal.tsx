@@ -38,6 +38,11 @@ export const AnimatedReveal: React.FC<AnimatedRevealProps> = ({
     const element = elementRef.current
     if (!element) return
 
+    // Ensure ScrollTrigger is properly initialized
+    if (typeof window !== 'undefined' && ScrollTrigger) {
+      ScrollTrigger.refresh()
+    }
+
     const {
       from = { y: 50, opacity: 0 },
       to = { y: 0, opacity: 1 },
@@ -52,7 +57,8 @@ export const AnimatedReveal: React.FC<AnimatedRevealProps> = ({
         end,
         once,
         scrub: scrub ? (typeof scrub === 'number' ? scrub : 1) : false,
-        toggleActions: once ? 'play none none none' : 'play none reverse none'
+        toggleActions: once ? 'play none none none' : 'play none reverse none',
+        invalidateOnRefresh: true
       }
     })
 
@@ -65,12 +71,16 @@ export const AnimatedReveal: React.FC<AnimatedRevealProps> = ({
     })
 
     return () => {
-      timeline.kill()
-      ScrollTrigger.getAll().forEach(trigger => {
-        if (trigger.trigger === element) {
-          trigger.kill()
-        }
-      })
+      if (timeline) {
+        timeline.kill()
+      }
+      if (typeof window !== 'undefined' && ScrollTrigger) {
+        ScrollTrigger.getAll().forEach(trigger => {
+          if (trigger.trigger === element) {
+            trigger.kill()
+          }
+        })
+      }
     }
   }, [animation, delay, stagger, once, trigger, start, end, scrub])
 
@@ -104,6 +114,11 @@ export const StaggerReveal: React.FC<StaggerRevealProps> = ({
     const container = containerRef.current
     if (!container) return
 
+    // Ensure ScrollTrigger is properly initialized
+    if (typeof window !== 'undefined' && ScrollTrigger) {
+      ScrollTrigger.refresh()
+    }
+
     const elements = Array.from(container.children)
     if (elements.length === 0) return
 
@@ -119,7 +134,8 @@ export const StaggerReveal: React.FC<StaggerRevealProps> = ({
         trigger: container,
         start: 'top 80%',
         end: 'bottom 20%',
-        once: true
+        once: true,
+        invalidateOnRefresh: true
       }
     })
 
@@ -132,12 +148,16 @@ export const StaggerReveal: React.FC<StaggerRevealProps> = ({
     })
 
     return () => {
-      timeline.kill()
-      ScrollTrigger.getAll().forEach(trigger => {
-        if (trigger.trigger === container) {
-          trigger.kill()
-        }
-      })
+      if (timeline) {
+        timeline.kill()
+      }
+      if (typeof window !== 'undefined' && ScrollTrigger) {
+        ScrollTrigger.getAll().forEach(trigger => {
+          if (trigger.trigger === container) {
+            trigger.kill()
+          }
+        })
+      }
     }
   }, [animation, delay, stagger])
 
@@ -167,24 +187,42 @@ export const Parallax: React.FC<ParallaxProps> = ({
     const element = elementRef.current
     if (!element) return
 
-    const animation = gsap.to(element, {
-      yPercent: -50 * speed,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: element,
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: true
-      }
-    })
+    // Ensure ScrollTrigger is properly initialized
+    if (typeof window !== 'undefined' && ScrollTrigger) {
+      ScrollTrigger.refresh()
+    }
 
-    return () => {
-      animation.kill()
-      ScrollTrigger.getAll().forEach(trigger => {
-        if (trigger.trigger === element) {
-          trigger.kill()
+    let animation: gsap.core.Tween | null = null
+
+    try {
+      animation = gsap.to(element, {
+        yPercent: -50 * speed,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: element,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+          invalidateOnRefresh: true
         }
       })
+    } catch (error) {
+      console.warn('ScrollTrigger animation failed, falling back to static positioning:', error)
+      // Fallback: just set a static transform
+      gsap.set(element, { yPercent: 0 })
+    }
+
+    return () => {
+      if (animation) {
+        animation.kill()
+      }
+      if (typeof window !== 'undefined' && ScrollTrigger) {
+        ScrollTrigger.getAll().forEach(trigger => {
+          if (trigger.trigger === element) {
+            trigger.kill()
+          }
+        })
+      }
     }
   }, [speed])
 
